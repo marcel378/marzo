@@ -1,0 +1,324 @@
+# This is <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marzo Ltd</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f3f3f3;
+}
+
+/* TOP BAR */
+.top-header{
+  background:#131921;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  color:orange;
+}
+
+.search-bar{
+  flex:1;
+  margin:10px;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+}
+
+.header-box{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.cart{
+  background:orange;
+  padding:10px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+/* MENU */
+.menu{
+  background:#232f3e;
+  padding:10px;
+  display:flex;
+  gap:15px;
+  overflow:auto;
+}
+
+.menu a{
+  color:white;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+/* HERO */
+.hero{
+  background:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400') center/cover;
+  height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+}
+
+.hero h1{
+  background:rgba(0,0,0,0.5);
+  padding:10px;
+}
+
+.hero button{
+  padding:12px 20px;
+  background:orange;
+  border:none;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card button{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:orange;
+  cursor:pointer;
+}
+
+/* LOGIN */
+.login{
+  background:white;
+  width:300px;
+  margin:20px auto;
+  padding:20px;
+  border-radius:10px;
+}
+
+.login input{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+}
+
+.login button{
+  width:100%;
+  padding:10px;
+  background:#131921;
+  color:white;
+  border:none;
+}
+
+.user{
+  text-align:center;
+  color:green;
+  margin-top:10px;
+}
+
+footer{
+  text-align:center;
+  background:#131921;
+  color:white;
+  padding:20px;
+  margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+
+  <div class="logo">🛒 Marzo</div>
+
+  <input class="search-bar" placeholder="Search products..." />
+
+  <div class="header-box">
+
+    <div>
+      <small>Hello</small>
+      <div id="userEmail">Sign In</div>
+    </div>
+
+    <div class="cart">
+      🛒 <span id="cartCount">0</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MENU -->
+<div class="menu">
+  <a href="#">Home</a>
+  <a href="#">Fashion</a>
+  <a href="#">Shoes</a>
+  <a href="#">Electronics</a>
+  <a href="#">Materials</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Welcome to Marzo Ltd</h1>
+  <button onclick="scrollDown()">Shop Now</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" />
+    <h3>Nike Shoes</h3>
+    <p>$50</p>
+    <button onclick="add('Nike Shoes')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" />
+    <h3>Hoodie</h3>
+    <p>$30</p>
+    <button onclick="add('Hoodie')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" />
+    <h3>Materials</h3>
+    <p>$120</p>
+    <button onclick="add('Materials')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" />
+    <h3>Phone</h3>
+    <p>$300</p>
+    <button onclick="add('Phone')">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- LOGIN -->
+<div class="login">
+
+  <h3>Login</h3>
+
+  <input id="email" placeholder="Gmail"/>
+  <input id="password" type="password" placeholder="Password"/>
+
+  <button onclick="login()">Login</button>
+
+  <div class="user" id="showUser"></div>
+
+</div>
+
+<footer>
+  Marzo Ltd © 2026
+</footer>
+
+<script>
+
+let cart = 0;
+
+function add(item){
+
+  cart++;
+  document.getElementById("cartCount").innerText = cart;
+
+  alert(item + " added to cart!");
+}
+
+function scrollDown(){
+  window.scrollTo({ top: 600, behavior: "smooth" });
+}
+
+function login(){
+
+  let email = document.getElementById("email").value;
+
+  let pass = document.getElementById("password").value;
+
+  if(email === "" || pass === ""){
+
+    alert("Fill all fields");
+    return;
+  }
+
+  document.getElementById("showUser").innerText =
+    "Logged in as: " + email;
+
+  document.getElementById("userEmail").innerText =
+    email;
+}
+
+</script>
+
+</body>
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
